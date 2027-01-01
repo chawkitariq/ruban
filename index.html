@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruban</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ruban.css">
+<script src="tape.js" defer></script>
+<style>
+.page{max-width:1120px;margin:auto;padding:0 20px 40px;display:grid;gap:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.gap{display:grid;gap:16px;align-content:start}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.swatches li{font-size:14px;line-height:1.35}
+.swatches i{display:block;height:54px;border:1px solid var(--edge);margin-bottom:5px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.page{padding:0 0 30px}}
+</style>
+</head>
+<body>
+<header class="head"><a class="tag" href="#">Ruban</a><span>A tape-measure style for tools that count</span>
+<div class="seg end" id="theme"><button aria-pressed="true" data-t="">Auto</button><button aria-pressed="false" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></header>
+<main class="page">
+<section class="plaster gap">
+  <h1>Whatever you count becomes a length.</h1>
+  <p class="muted">One bar is one item, taller when it weighs more. Drag the blue handles. <span id="range" class="chalk" aria-live="polite">0 to 130</span></p>
+  <div class="tape" data-filter data-max="130" data-from="Shortest" data-to="Longest" data-values='[{"at":4,"size":3},{"at":9,"size":7},{"at":15,"size":2},{"at":22,"size":9},{"at":31,"size":5},{"at":38,"size":4},{"at":47,"size":8},{"at":58,"size":3},{"at":66,"size":6},{"at":84,"size":9,"hot":true},{"at":101,"size":4},{"at":118,"size":7}]'><div class="case">Not started<b>8 items</b></div></div>
+  <div class="cuts"><div><b>4</b>1 to 30</div><div><b>4</b>31 to 60</div><div><b>4</b>over 60</div></div>
+</section>
+<section class="plaster gap"><h2>Colours</h2><ul class="swatches" id="sw"></ul></section>
+<section class="plaster two">
+  <div class="gap"><h2>Controls</h2>
+    <div class="row"><button class="btn">Save</button><button class="btn line">Copy</button><a class="link" href="#">A link</a></div>
+    <div class="row" data-pick><button class="chip" aria-pressed="true">All <b>28</b></button><button class="chip" aria-pressed="false">Late <b>6</b></button><button class="chip" aria-pressed="false">Done <b>12</b></button></div>
+    <div class="seg" data-pick><button aria-pressed="true">Day</button><button aria-pressed="false">Week</button><button aria-pressed="false">Month</button></div>
+    <div class="tabs" role="tablist" data-pick><button role="tab" aria-selected="true">Plan</button><button role="tab" aria-selected="false">History</button><button role="tab" aria-selected="false">Notes</button></div>
+    <label class="field">Name<input placeholder="Type here"></label>
+    <label class="check"><input type="checkbox" checked> Remind me the day before</label>
+  </div>
+  <div class="gap"><h2>Messages</h2>
+    <p class="note">A tip: the yellow edge points at advice, never at an error.</p>
+    <p class="alert">This one was promised for Tuesday.</p>
+    <p class="chalk">Planned for 12 May</p>
+    <div><div class="toast">Saved <button>Undo</button></div></div>
+    <h3>The chalk line</h3><div class="snap"></div>
+    <p class="muted small">It separates a heading from a list. One per surface.</p>
+  </div>
+</section>
+<section class="plaster two">
+  <div class="gap"><h2>Table</h2>
+  <table class="table cards"><thead><tr><th>Item</th><th class="num">Size</th><th>Length</th></tr></thead><tbody>
+    <tr><td>First item</td><td class="num">420</td><td class="wide"><div class="reading"><b>112</b><span class="gauge" style="--v:112;--max:130"><i style="--at:44"></i></span></div></td></tr>
+    <tr aria-selected="true"><td>Selected item</td><td class="num">310</td><td class="wide"><div class="reading"><b>67</b><span class="gauge" style="--v:67;--max:130"></span></div></td></tr>
+    <tr><td>Third item</td><td class="num">95</td><td class="wide"><div class="reading"><b>18</b><span class="gauge" style="--v:18;--max:130"></span></div></td></tr>
+  </tbody></table></div>
+  <div><h2>List</h2><div class="snap" style="margin-top:10px"></div>
+  <ul class="stack"><li><button class="item"><b>First item</b><b>420</b><span class="alert">Promised for 6 May</span><span class="muted">112 days</span><span class="gauge" style="--v:112;--max:130"><i style="--at:44"></i></span></button></li>
+  <li><button class="item"><b>Second item</b><b>310</b><span class="muted">No news since 9 May</span><span class="muted">67 days</span><span class="gauge" style="--v:67;--max:130"></span></button></li></ul></div>
+</section>
+</main>
+<script>
+const names={wall:'Background',surface:'Reading surface','surface-2':'Hover',ink:'Text',muted:'Secondary text',chalk:'What you touch','chalk-soft':'Selection',tape:'Measured quantity',major:'Major marks',alert:'Broken promise',case:'Not yet measured'};
+sw.innerHTML=Object.entries(names).map(([k,v])=>`<li><i style="background:var(--${k})"></i><b>--${k}</b><br>${v}</li>`).join('');
+document.addEventListener('tape',e=>range.textContent=`${e.detail.from} to ${e.detail.to}`);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick] button,#theme button');if(!b)return;const a=b.hasAttribute('aria-selected')?'aria-selected':'aria-pressed';[...b.parentNode.children].forEach(x=>x.setAttribute(a,x===b));if('t' in b.dataset){b.dataset.t?document.documentElement.dataset.theme=b.dataset.t:delete document.documentElement.dataset.theme}});
+</script>
+</body></html>

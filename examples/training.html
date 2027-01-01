@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Way: marathon training log</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../ruban.css">
+<script src="../tape.js" defer></script>
+<style>
+.gap{display:grid;gap:18px}
+.gauge{--step:5;--major-step:10}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.reading{min-width:230px}
+aside .gap{gap:14px}
+@media(max-width:640px){.reading{min-width:0}}
+</style>
+</head>
+<body>
+<header class="head"><a class="tag" href="#">Long Way</a><span>Week 11 of 16. Example with made-up data.</span></header>
+<div class="layout">
+<main class="plaster gap">
+  <div><h1>Your longest run is 30 km. Twelve to go.</h1><p class="muted" style="margin-top:6px">A bar is a run, taller when it took longer. The tape stops where the race does.</p></div>
+  <div class="tape" id="tape" data-filter data-max="42" data-step="5" data-major="10" data-from="Shortest run" data-to="Longest run"><div class="case">Still ahead<b>12 km</b></div></div>
+  <div class="tools"><div class="row" id="kinds"></div><p class="muted" id="sum" aria-live="polite"></p></div>
+  <table class="table cards"><thead><tr><th>Run</th><th class="extra">Day</th><th class="num">Time</th><th>Distance, km</th><th>Felt</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<div class="joint" aria-hidden="true"><span>LONG WAY &nbsp; · &nbsp; TRAINING LOG &nbsp; · &nbsp; EXAMPLE DATA &nbsp; · &nbsp; LONG WAY &nbsp; · &nbsp; TRAINING LOG</span></div>
+<aside class="plaster"><div class="gap">
+  <div><h2>This week</h2><p class="muted">Three runs, 48 km. Start with the easy one.</p></div><div class="snap bleed"></div></div>
+  <ul class="stack" id="plan"></ul>
+  <div class="gap" style="margin-top:18px"><p class="note">The long run is slow on purpose. You should be able to talk all the way.</p>
+  <div id="done" aria-live="polite"></div></div>
+</aside>
+</div>
+<script>
+const R=[['Canal and back','Sun 2 May',30,188,'Long','Strong to the end'],['Hill loop','Thu 29 Apr',12,70,'Hills','Heavy legs',1],['Before work','Tue 27 Apr',8,47,'Easy','Good'],['Two bridges','Sun 25 Apr',26,162,'Long','Good'],['Track, 6 × 800 m','Thu 22 Apr',10,53,'Fast','Strong to the end'],['Park in the rain','Tue 20 Apr',7,42,'Easy','Good'],['Reservoir lap','Sun 18 Apr',23,142,'Long','Stopped twice',1],['Tempo by the river','Thu 15 Apr',14,74,'Fast','Good'],['Station run','Tue 13 Apr',6,35,'Easy','Good'],['Old railway','Sun 11 Apr',21,129,'Long','Strong to the end'],['Hill loop, twice','Thu 8 Apr',16,97,'Hills','Good']];
+let kind='All',lo=0,hi=42;const plan=[['Before work','Tuesday',8],['Tempo by the river','Thursday',14],['Canal, short version','Sunday',26]],done=new Set;
+const t=m=>m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+tape.dataset.values=JSON.stringify(R.map(r=>({at:r[2],size:r[3],label:r[0],hot:!!r[6]})));
+function draw(){
+ const k=['All','Long','Hills','Fast','Easy'];
+ kinds.innerHTML=k.map(x=>`<button class="chip" aria-pressed="${x===kind}">${x} <b>${x==='All'?R.length:R.filter(r=>r[4]===x).length}</b></button>`).join('');
+ const s=R.filter(r=>(kind==='All'||r[4]===kind)&&r[2]>=lo&&r[2]<=hi);
+ sum.textContent=`${s.length} ${s.length===1?'run':'runs'}, ${s.reduce((a,r)=>a+r[2],0)} km`;
+ rows.innerHTML=s.map(r=>`<tr><td>${r[0]}</td><td class="extra muted">${r[1]}</td><td class="num">${t(r[3])}</td><td class="wide"><div class="reading"><b>${r[2]}</b><span class="gauge" style="--v:${r[2]};--max:42"></span></div></td><td class="wide ${r[6]?'alert':'muted'}">${r[5]}</td></tr>`).join('')||'<tr><td class="wide" colspan="5">No run of that length. Widen the handles.</td></tr>';
+}
+function week(){
+ plan_.innerHTML=plan.map((p,i)=>`<li><label class="item"><b>${p[0]}</b><b>${p[2]} km</b><span class="muted">${p[1]}</span><span class="check"><input type="checkbox" data-i="${i}" ${done.has(i)?'checked':''}> Done</span><span class="gauge" style="--v:${p[2]};--max:42"></span></label></li>`).join('');
+}
+const plan_=document.getElementById('plan'),out=document.getElementById('done');
+kinds.onclick=e=>{const b=e.target.closest('button');if(b){kind=b.childNodes[0].data.trim();draw()}};
+tape.addEventListener('tape',e=>{lo=e.detail.from;hi=e.detail.to;draw()});
+plan_.onchange=e=>{const i=+e.target.dataset.i;e.target.checked?done.add(i):done.delete(i);const km=[...done].reduce((a,i)=>a+plan[i][2],0);out.innerHTML=km?`<div class="toast">${km} of 48 km done this week</div>`:''};
+draw();week();
+</script>
+</body></html>
