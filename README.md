@@ -93,6 +93,6 @@ Change `--step` and `--major-step` to fit the unit. Always write the number next
 
 ## Licence
 
-[MIT No Attribution](LICENSE) (MIT-0): use, modify and sell anything, no credit required.
+[MIT](LICENSE): use, modify and sell anything, as long as the copyright notice and the licence stay with the files you copy. Keep `LICENSE` next to them.
 
 The Barlow font is not included. It comes from Google Fonts and keeps its own licence.
