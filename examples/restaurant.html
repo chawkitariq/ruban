@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salt Street, a small restaurant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../ruban.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:center;padding:26px 0 46px;color:var(--on-wall)}
+.hero .text{display:grid;gap:20px;justify-items:start;margin-top:34px}
+.stack-s{display:grid;gap:30px}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;align-items:start}
+.gap{display:grid;gap:16px;align-content:start}
+.card .draw{width:130px;height:96px}
+.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+#menu{transition:none}
+@media(max-width:900px){.hero,.menu,.book{grid-template-columns:minmax(0,1fr)}.hero .draw{max-width:330px;order:2}}
+@media(max-width:640px){.hero{padding:10px 16px 30px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dust" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<header class="head"><a class="tag" href="#">Salt Street</a><nav class="nav end"><a href="#menu">Menu</a><a href="#house">The house</a><a href="#book">Book</a></nav></header>
+<div class="wrap">
+<section class="hero">
+  <div><h1 class="banner"><span>Lunch is</span><span>whatever</span><span>swam by.</span></h1>
+  <div class="text"><p class="lead">A small room by the harbour, nine tables, one blackboard. We cook what the boats bring, and stop when it runs out.</p><div class="row"><a class="btn" href="#book">Book a table</a><a class="btn line" href="#menu">See the menu</a></div></div></div>
+  <svg class="draw" viewBox="0 0 420 400" role="img" aria-label="Chalk drawing of a fish above a lemon">
+    <circle class="tint" cx="292" cy="298" r="66"/>
+    <g filter="url(#dust)"><path d="M28 170C80 80 220 60 312 160C220 260 80 260 28 170Z"/><path d="M312 160L392 92C380 140 380 180 394 232Z"/><path d="M104 108C130 140 130 202 104 232"/><path d="M168 84C190 54 226 52 250 62L262 108"/><path d="M170 246L196 284L226 232"/><path d="M152 150q14 14 0 30M190 138q14 14 0 30M190 176q14 14 0 30M228 140q14 14 0 30M228 178q12 12 0 24M264 152q10 10 0 22"/>
+    <circle cx="292" cy="298" r="66"/><circle cx="292" cy="298" r="52"/><path d="M292 246v104M240 298h104M255 261l74 74M329 261l-74 74"/></g><circle class="dot" cx="72" cy="154" r="8"/>
+  </svg>
+</section>
+<div class="stack-s">
+<section class="plaster" id="menu"><div class="menu">
+  <div class="gap"><h2>On the <span class="snapped">blackboard</span></h2><p class="muted">It changes every morning. Tell us about allergies and we will work around them.</p><div class="seg" id="when"><button aria-pressed="true">Lunch</button><button aria-pressed="false">Dinner</button></div></div>
+  <ul class="lines" id="dishes" aria-live="polite"></ul>
+</div></section>
+<section class="plaster" id="house"><div class="grid">
+  <article class="card"><svg class="draw" viewBox="0 0 170 120" aria-hidden="true"><path class="tint" d="M20 84h130l-20 26H40z"/><g filter="url(#dust)"><path d="M12 82h146l-24 30H38zM84 82V12l52 54H84M84 24L42 66h42"/></g></svg><h3>Two boats</h3><p class="muted">They leave at four. We know what is for lunch when they call from the jetty.</p></article>
+  <article class="card"><svg class="draw" viewBox="0 0 170 120" aria-hidden="true"><path class="tint" d="M62 26q22-28 44 0v12H62z"/><g filter="url(#dust)"><path d="M26 46h118v42q0 24-24 24H50q-24 0-24-24zM14 58h12M144 58h12M20 40h130M72 28h26"/></g></svg><h3>One pot</h3><p class="muted">The same broth since opening day, fed every night and never switched off.</p></article>
+  <article class="card"><svg class="draw" viewBox="0 0 170 120" aria-hidden="true"><circle class="tint" cx="84" cy="60" r="26"/><g filter="url(#dust)"><circle cx="84" cy="60" r="48"/><circle cx="84" cy="60" r="28"/><path d="M12 14v28q0 10 8 10v56M28 14v28q0 10-8 10M20 14v30M156 108V12q-16 20-12 52h12"/></g></svg><h3>Nine tables</h3><p class="muted">Small enough that the cook brings your plate and tells you how it was made.</p></article>
+</div></section>
+<section class="pull"><div><b style="font-size:22px">Open</b>Wednesday to Sunday</div><div><p style="font-size:20px"><b>Lunch</b> from noon &nbsp; <b>Dinner</b> from seven</p><a class="btn" href="#book">Book a table</a></div></section>
+<section class="plaster" id="book"><div class="book">
+  <div class="gap"><h2>Keep a <span class="snapped">table</span></h2><p class="muted">We hold it for a quarter of an hour. This is an example page: nothing is sent.</p></div>
+  <form class="gap" id="form"><div class="row" id="day" role="group" aria-label="Day"></div><label class="field">How many of you?<select id="n"><option>Two</option><option>Three</option><option>Four</option><option>Just me</option></select></label><label class="field">Your name<input id="who" autocomplete="off" required></label><div class="row"><button class="btn">Book</button></div><div id="ok" role="status"></div></form>
+</div></section>
+</div>
+<footer class="foot"><b>Salt Street</b><span>Imaginary restaurant, made with Ruban</span></footer>
+</div>
+<script>
+const $=i=>document.getElementById(i),M={Lunch:[['Grilled mackerel','Green sauce, new potatoes',14],['Mussels in cider','Bread to finish the bowl',12],['Crab toast','Lemon, too much butter',11],['Lemon tart','Burnt on purpose',6]],Dinner:[['Harbour broth','Whatever swam by, saffron',19],['Whole sea bream','For two, roast fennel',38],['Squid and white beans','Chilli, parsley',17],['Salted caramel ice cream','One scoop is never enough',6]]};
+const menu=k=>{$('dishes').innerHTML=M[k].map(d=>`<li><b>${d[0]}</b><b>£${d[2]}</b><span class="muted">${d[1]}</span></li>`).join('')};menu('Lunch');
+const press=b=>[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('when').onclick=e=>{const b=e.target.closest('button');if(b){press(b);menu(b.textContent)}};
+$('day').innerHTML=['Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<button type="button" class="chip" aria-pressed="${i===2}">${d}</button>`).join('');
+$('day').onclick=e=>{const b=e.target.closest('button');if(b)press(b)};
+$('form').onsubmit=e=>{e.preventDefault();const t=document.createElement('div');t.className='toast';t.textContent=`See you ${$('day').querySelector('[aria-pressed=true]').textContent}, ${$('who').value}. (Example, nothing sent.)`;$('ok').replaceChildren(t)};
+</script>
+</body></html>

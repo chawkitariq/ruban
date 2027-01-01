@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Source of docs/preview.png: capture this page at 1600 x 980. -->
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>Preview</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../ruban.css"><style>body{width:1600px;height:980px;overflow:hidden}
+.board{display:grid;grid-template-columns:960px 280px 1fr;grid-template-rows:590px 1fr;gap:28px;padding:32px;height:980px}
+.win{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:8px;background:var(--wall);min-height:0;min-width:0}
+.win.phone{border-width:7px;border-radius:30px}
+.parts{display:grid;gap:16px;align-content:start;min-width:0}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pal i{height:54px;border:1px solid var(--edge);border-radius:2px}
+.aa{font-size:118px;line-height:.8;font-weight:700;letter-spacing:-.04em}
+.low{grid-column:1/3;display:grid;grid-template-columns:1fr 470px;gap:28px;min-height:0}
+
+.land{padding:0 34px}.land .head{padding:16px 0}.land .banner{font-size:72px;gap:10px}.land .lead{margin:22px 0 16px;max-width:30ch}
+.land .draw{position:absolute;right:30px;bottom:70px;width:440px}
+.ph .head{padding:16px 14px 12px}.ph .plaster{padding:14px}.ph h2{font-size:22px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="dust" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<div class="board">
+<div class="win land"><div class="head"><span class="tag">Your brand</span><nav class="nav end"><a>Work</a><a>About</a><a>Contact</a></nav></div>
+<h1 class="banner"><span>Say it big.</span><span>Keep the</span><span>rest calm.</span></h1><p class="lead">A site, an app, a shop or a poster: the same style holds.</p><div class="row"><a class="btn">Get started</a><a class="btn line">See more</a></div>
+<svg class="draw" viewBox="0 0 400 250"><circle class="tint" cx="322" cy="62" r="38"/><g filter="url(#dust)"><path d="M10 226h380M50 226V116l78-66 78 66v110M104 226v-62h48v62M266 226v-62M266 166c-46 0-46-66 0-74 46 8 46 74 0 74"/><circle cx="322" cy="62" r="38"/></g></svg></div>
+<div class="win phone ph"><div class="head"><span class="tag">App</span></div><div class="plaster"><h2>Good <span class="snapped">morning</span></h2><ul class="stack" style="margin-top:14px"><li class="item"><b>Call Maya</b><b>9:00</b><span class="muted">About the photos</span></li><li class="item"><b>Lunch</b><b>12:30</b><span class="muted">At the corner place</span></li><li class="item"><b>Send the draft</b><b>16:00</b><span class="alert">Due today</span></li></ul><p class="note" style="margin-top:16px">Nothing tomorrow. Enjoy it.</p><a class="btn" style="width:100%;margin-top:18px">Add something</a></div></div>
+<div class="parts"><div class="aa">Aa</div><div class="pal"><i style="background:var(--tape)"></i><i style="background:var(--chalk)"></i><i style="background:var(--major)"></i><i style="background:var(--surface)"></i><i style="background:var(--case)"></i><i style="background:var(--wall)"></i></div><div class="row"><a class="btn">Button</a><a class="btn line">Button</a></div><div class="row"><button class="chip" aria-pressed="true">Chosen</button><button class="chip">Choice</button></div><div class="row"><span class="flag">New</span><span class="flag">24</span></div><label class="field">Label<input value="Something typed"></label><label class="check"><input type="checkbox" checked> Checked</label><div><div class="toast">Saved <button>Undo</button></div></div></div>
+<div class="low"><div class="plaster" style="margin-bottom:8px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Projects</h2><div class="seg"><button aria-pressed="true">List</button><button>Board</button></div></div><table class="table"><thead><tr><th>Name</th><th>Step</th><th>Status</th><th class="num">Budget</th></tr></thead><tbody><tr aria-selected=true><td>Website</td><td class="muted">Design</td><td class="chalk">In progress</td><td class="num">4200</td></tr><tr><td>Mobile app</td><td class="muted">Build</td><td class="muted">On track</td><td class="num">8900</td></tr><tr><td>Newsletter</td><td class="muted">Writing</td><td class="alert">Late</td><td class="num">650</td></tr><tr><td>Shop</td><td class="muted">Photos</td><td class="muted">On track</td><td class="num">3100</td></tr></tbody></table></div>
+<div class="plaster" style="margin-bottom:8px"><svg class="draw" viewBox="0 0 430 130" style="margin-bottom:12px;stroke-width:4"><circle class="tint" cx="215" cy="66" r="44"/><path class="tint" d="M36 46h62v50q0 18-18 18H54q-18 0-18-18z"/><path class="tint" d="M332 34h70v40h-70z"/><g filter="url(#dust)"><path d="M30 42h74v54q0 22-22 22H52q-22 0-22-22zM104 56h10q18 0 18 16t-18 16h-10M52 28q-8-10 0-20M78 28q-8-10 0-20M160 66q55-62 110 0-55 62-110 0z"/><circle cx="215" cy="66" r="20"/><path d="M326 28h82v90h-82zM326 80h82M342 98h50"/></g></svg><h3 style="font-size:22px">Draw anything in chalk</h3><p class="muted">Blue strokes, one yellow shape.</p></div></div>
+<div class="parts"><div class="pull" style="grid-template-columns:1fr;margin:0 12px 0 0"><div style="margin:0;border-radius:16px 16px 0 0;padding:16px 20px"><b style="font-size:20px">One message</b></div><div style="padding:28px 20px 18px"><p style="font-size:19px">A blade pulled out of its case.</p><a class="btn">Act</a></div></div></div>
+</div></body></html>

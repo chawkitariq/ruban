@@ -1,5 +1,5 @@
 /* Ruban: tape-measure yellow, chalk-line blue, smooth plaster. Rules are in README.md.
-   Yellow measures. Blue is touched. Red counts the major marks and broken promises. */
+   Yellow is the signature. Blue is touched and drawn. Red is a small mark. */
 @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap");
 :root{
   color-scheme:light dark;
@@ -68,6 +68,39 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .plaster::after{top:calc(100% - 1px);-webkit-mask:var(--edge-bottom) 0 0/720px 8px;mask:var(--edge-bottom) 0 0/720px 8px}
 .bleed{margin-left:-24px;margin-right:-24px}
 .snap{height:7px;background:var(--chalk);-webkit-mask:var(--chalk-dust) 0 0/480px 7px repeat-x;mask:var(--chalk-dust) 0 0/480px 7px repeat-x}
+
+/* ---- Site parts: for any page, nothing to measure needed ---- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 48px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+.nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:2px solid #0000}
+.nav a:hover{border-color:currentColor}
+/* Title laid on blades: one span per line, each as long as its words */
+.banner{display:grid;justify-items:start;gap:14px;font-size:clamp(38px,7.6vw,112px);line-height:.95;font-weight:700;letter-spacing:-.035em;text-wrap:nowrap}
+.banner>*{position:relative;padding:.36em .34em .16em .22em;color:var(--on-tape);
+  background:repeating-linear-gradient(90deg,#0000 0 calc(3.2em - 3px),var(--major) 0 3.2em) 0 0/100% .3em no-repeat,
+  repeating-linear-gradient(90deg,#0000 0 calc(.8em - 2px),var(--on-tape) 0 .8em) 0 0/100% .2em no-repeat,
+  repeating-linear-gradient(90deg,#0000 0 calc(.16em - 1px),var(--on-tape) 0 .16em) 0 0/100% .1em no-repeat,var(--tape)}
+.banner>*::after{content:"";position:absolute;right:-.1em;top:-.04em;bottom:-.14em;width:.1em;background:var(--case)}
+.banner.small{font-size:clamp(28px,4vw,54px)}
+.flag{display:inline-block;padding:1px 8px;background:var(--major);color:var(--on-major);font-weight:700}
+.snapped{position:relative;white-space:nowrap}
+.snapped::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-.14em;height:7px;background:var(--chalk);-webkit-mask:var(--chalk-dust) 0 0/480px 7px;mask:var(--chalk-dust) 0 0/480px 7px}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:28px}
+.card{display:grid;gap:8px;align-content:start;border-top:2px solid var(--ink);padding-top:14px}
+/* Black case with a blade pulled out of it: call to action, hours, key fact */
+.pull{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;margin:12px 12px 12px 0}
+.pull>:first-child{align-self:stretch;margin:-12px 0;padding:22px 26px;background:var(--case);color:var(--on-case);border-radius:20px 3px 3px 20px;display:grid;align-content:center}
+.pull>:last-child{position:relative;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;min-height:96px;padding:26px 26px 14px;color:var(--on-tape);background:repeating-linear-gradient(90deg,#0000 0 39px,var(--on-tape) 0 40px) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,#0000 0 7px,var(--on-tape) 0 8px) 0 0/100% 7px no-repeat,var(--tape)}
+.pull>:last-child::after{content:"";position:absolute;right:-10px;top:-4px;bottom:-12px;width:10px;background:var(--case)}
+.pull .btn{background:var(--on-tape);border-color:var(--on-tape);color:var(--tape)}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.lines b{font-weight:600;font-size:18px}
+/* Chalk drawing: blue strokes, one yellow shape */
+.draw{display:block;width:100%;height:auto;fill:none;stroke:var(--chalk);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.draw .tint{fill:var(--tape);stroke:none}
+.draw .dot{fill:var(--chalk);stroke:none}
+.foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:26px 0 0;color:var(--on-wall)}
 
 /* ---- Tape: the large scale, built by tape.js ---- */
 .tape{display:grid;grid-template-columns:auto minmax(0,1fr);padding-right:10px}
@@ -161,6 +194,11 @@ button.item:hover{background:var(--surface-2)}
   .joint{display:none}
 }
 @media (max-width:640px){
+  .pull{grid-template-columns:minmax(0,1fr);margin:0 10px 12px 0}
+  .pull>:first-child{margin:0;border-radius:16px 16px 0 0;padding:16px 18px}
+  .pull>:last-child{padding:26px 18px 16px}
+  .wrap{padding:0 0 30px}
+  .wrap>.foot{padding:22px 16px 0}
   .head{padding:14px 16px}
   .plaster{padding:18px 16px}
   .bleed{margin-left:-16px;margin-right:-16px}

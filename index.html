@@ -13,19 +13,22 @@
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .swatches li{font-size:14px;line-height:1.35}
 .swatches i{display:block;height:54px;border:1px solid var(--edge);margin-bottom:5px}
+@media(max-width:640px){.pad{margin:0 16px}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.page{padding:0 0 30px}}
 </style>
 </head>
 <body>
-<header class="head"><a class="tag" href="#">Ruban</a><span>A tape-measure style for tools that count</span>
+<header class="head"><a class="tag" href="#">Ruban</a><span>A style of yellow blade, blue chalk and smooth plaster</span>
 <div class="seg end" id="theme"><button aria-pressed="true" data-t="">Auto</button><button aria-pressed="false" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></header>
 <main class="page">
-<section class="plaster gap">
-  <h1>Whatever you count becomes a length.</h1>
-  <p class="muted">One bar is one item, taller when it weighs more. Drag the blue handles. <span id="range" class="chalk" aria-live="polite">0 to 130</span></p>
-  <div class="tape" data-filter data-max="130" data-from="Shortest" data-to="Longest" data-values='[{"at":4,"size":3},{"at":9,"size":7},{"at":15,"size":2},{"at":22,"size":9},{"at":31,"size":5},{"at":38,"size":4},{"at":47,"size":8},{"at":58,"size":3},{"at":66,"size":6},{"at":84,"size":9,"hot":true},{"at":101,"size":4},{"at":118,"size":7}]'><div class="case">Not started<b>8 items</b></div></div>
-  <div class="cuts"><div><b>4</b>1 to 30</div><div><b>4</b>31 to 60</div><div><b>4</b>over 60</div></div>
+<section style="padding:10px 0 6px" class="pad"><h1 class="banner"><span>Yellow blade,</span><span>blue chalk,</span><span>smooth wall.</span></h1></section>
+<section class="plaster two">
+  <div class="gap"><h2>A heading with a <span class="snapped">chalk line</span></h2><p class="lead">Text sits on plaster. The wall stays visible around it, and the page breathes.</p><div class="row"><span class="flag">New</span><span class="flag">24</span><span class="muted">A flag marks a number or a word.</span></div>
+  <ul class="lines"><li><b>First line</b><b>12</b><span class="muted">A menu, a price list, a programme</span></li><li><b>Second line</b><b>8</b><span class="muted">Anything with a name and a value</span></li></ul></div>
+  <div class="gap"><svg class="draw" viewBox="0 0 400 240" role="img" aria-label="Chalk drawing of a house, a tree and the sun"><filter id="dust" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><circle class="tint" cx="322" cy="62" r="36"/><g filter="url(#dust)"><path d="M10 216h380M60 216V112l72-62 72 62v104M110 216v-58h44v58M270 216v-60M270 158c-44 0-44-62 0-70 44 8 44 70 0 70"/><circle cx="322" cy="62" r="36"/></g></svg><p class="muted small">Drawings are chalk: blue strokes, one yellow shape.</p></div>
 </section>
+<section class="pull"><div><b style="font-size:22px">The case</b>A short fact</div><div><p style="font-size:20px">The blade pulled out of it carries one message.</p><a class="btn" href="#">One action</a></div></section>
+<section class="plaster"><div class="grid"><article class="card"><h3>A card</h3><p class="muted">A thick rule on top, no box, no shadow.</p></article><article class="card"><h3>Another card</h3><p class="muted">Two to four side by side.</p></article><article class="card"><h3>A third</h3><p class="muted">They stack on a phone.</p></article></div></section>
 <section class="plaster gap"><h2>Colours</h2><ul class="swatches" id="sw"></ul></section>
 <section class="plaster two">
   <div class="gap"><h2>Controls</h2>
@@ -56,9 +59,15 @@
   <ul class="stack"><li><button class="item"><b>First item</b><b>420</b><span class="alert">Promised for 6 May</span><span class="muted">112 days</span><span class="gauge" style="--v:112;--max:130"><i style="--at:44"></i></span></button></li>
   <li><button class="item"><b>Second item</b><b>310</b><span class="muted">No news since 9 May</span><span class="muted">67 days</span><span class="gauge" style="--v:67;--max:130"></span></button></li></ul></div>
 </section>
+<section class="plaster gap">
+  <h2>Optional: when there is something to measure</h2>
+  <p class="muted">One bar is one item, taller when it weighs more. Drag the blue handles. <span id="range" class="chalk" aria-live="polite">0 to 130</span></p>
+  <div class="tape" data-filter data-max="130" data-from="Shortest" data-to="Longest" data-values='[{"at":4,"size":3},{"at":9,"size":7},{"at":15,"size":2},{"at":22,"size":9},{"at":31,"size":5},{"at":38,"size":4},{"at":47,"size":8},{"at":58,"size":3},{"at":66,"size":6},{"at":84,"size":9,"hot":true},{"at":101,"size":4},{"at":118,"size":7}]'><div class="case">Not started<b>8 items</b></div></div>
+  <div class="cuts"><div><b>4</b>1 to 30</div><div><b>4</b>31 to 60</div><div><b>4</b>over 60</div></div>
+</section>
 </main>
 <script>
-const names={wall:'Background',surface:'Reading surface','surface-2':'Hover',ink:'Text',muted:'Secondary text',chalk:'What you touch','chalk-soft':'Selection',tape:'Measured quantity',major:'Major marks',alert:'Broken promise',case:'Not yet measured'};
+const names={wall:'Background',surface:'Reading surface','surface-2':'Hover',ink:'Text',muted:'Secondary text',chalk:'What you touch, drawings','chalk-soft':'Selection',tape:'Signature blade',major:'Flags and marks',alert:'Errors, bad news',case:'Hook and case'};
 sw.innerHTML=Object.entries(names).map(([k,v])=>`<li><i style="background:var(--${k})"></i><b>--${k}</b><br>${v}</li>`).join('');
 document.addEventListener('tape',e=>range.textContent=`${e.detail.from} to ${e.detail.to}`);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick] button,#theme button');if(!b)return;const a=b.hasAttribute('aria-selected')?'aria-selected':'aria-pressed';[...b.parentNode.children].forEach(x=>x.setAttribute(a,x===b));if('t' in b.dataset){b.dataset.t?document.documentElement.dataset.theme=b.dataset.t:delete document.documentElement.dataset.theme}});
